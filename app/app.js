@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
       progressCircle.style.strokeDashoffset = circumference * (1 - progress);
     }
     backToTopBtn?.classList.toggle('visible', scrollTop > 260);
-    cartBtn?.classList.toggle('floating-bottom', scrollTop > 200);
+    cartBtn?.classList.toggle('floating-bottom', window.innerWidth <= 680 && scrollTop > 200);
   });
 
   backToTopBtn?.addEventListener('click', (e) => {
