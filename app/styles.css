@@ -1166,3 +1166,45 @@ select option {
     border-radius: 8px;
   }
 }
+
+
+/* === Skeleton Shimmer Loading === */
+.skeleton-card {
+  background: #ffffff;
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.2s infinite linear;
+  border-radius: 10px;
+}
+
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-img {
+  height: 150px;
+  margin: -20px -20px 14px -20px;
+  border-radius: 0;
+}
+
+.skeleton-line {
+  height: 14px;
+  margin-bottom: 10px;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+@media (max-width: 680px) {
+  .skeleton-card { padding: 10px; border-radius: 14px; }
+  .skeleton-img { height: 98px; margin: -10px -10px 8px -10px; }
+}

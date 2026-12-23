@@ -84,8 +84,19 @@ export function renderCatalog(state, filters) {
     return;
   }
 
-  appendNextBatch(state);
-  setupInfiniteScroll(state);
+  grid.innerHTML = Array.from({ length: PAGE_SIZE }, () => `
+    <div class="skeleton-card">
+      <div class="skeleton-shimmer skeleton-img"></div>
+      <div class="skeleton-shimmer skeleton-line short"></div>
+      <div class="skeleton-shimmer skeleton-line"></div>
+    </div>
+  `).join('');
+
+  setTimeout(() => {
+    grid.innerHTML = '';
+    appendNextBatch(state);
+    setupInfiniteScroll(state);
+  }, 260);
 }
 
 function appendNextBatch(state) {
