@@ -1079,3 +1079,90 @@ select option {
   height: 44px;
   object-fit: contain;
 }
+
+
+/* === Mobile 2-Column Grid & Compact Header === */
+@media (max-width: 680px) {
+  .app-shell {
+    padding: 10px 10px 72px;
+  }
+  .utility-bar {
+    padding: 2px 2px 8px;
+    font-size: 0.74rem;
+  }
+  .utility-right {
+    display: none;
+  }
+  .topbar {
+    position: static;
+    padding: 10px 12px;
+    gap: 10px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .brand-emblem {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .brand h1 {
+    font-size: 1.15rem;
+  }
+  .brand p {
+    display: none;
+  }
+  .topbar-actions {
+    width: auto;
+  }
+  .btn-cart {
+    padding: 7px 11px;
+    font-size: 0.8rem;
+  }
+  .header-search {
+    min-width: 100%;
+    gap: 6px;
+  }
+  .header-search select, .header-search input {
+    padding: 7px 10px;
+    font-size: 0.8rem;
+  }
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .store-card {
+    padding: 10px;
+    border-radius: 14px;
+  }
+  .store-cover-wrap {
+    margin: -10px -10px 8px -10px;
+    height: 98px;
+  }
+  .store-badge {
+    top: 6px;
+    right: 6px;
+    font-size: 0.62rem;
+    padding: 2px 7px;
+  }
+  .store-niche {
+    font-size: 0.65rem;
+  }
+  .store-name {
+    font-size: 0.85rem;
+    line-height: 1.25;
+  }
+  .store-loc {
+    font-size: 0.7rem;
+  }
+  .store-desc {
+    font-size: 0.76rem;
+  }
+  .store-rating {
+    font-size: 0.75rem;
+  }
+  .btn-detail {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+    border-radius: 8px;
+  }
+}
