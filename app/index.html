@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etalase Daerah — Katalog UMKM Modern</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="aurora-bg"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <main class="app-shell">
+    <div class="utility-bar">
+      <div class="utility-left">
+        <i data-lucide="map-pin" class="icon-xs"></i>
+        <span>Wilayah:</span>
+        <select id="kabupaten-switcher" class="utility-select" aria-label="Pilih Kabupaten">
+          <option value="pemalang">Kab. Pemalang</option>
+          <option value="pekalongan">Kab. Pekalongan</option>
+          <option value="tegal">Kab. Tegal</option>
+        </select>
+      </div>
+      <div class="utility-right">
+        <span>Portal Resmi UMKM</span>
+        <span>•</span>
+        <span>Pesan Langsung WhatsApp</span>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-emblem">
+          <i data-lucide="store" class="icon-md"></i>
+        </div>
+        <div class="brand">
+          <h1 id="app-title">Etalase Pemalang</h1>
+          <p id="app-tagline">Bangga Produk &amp; UMKM Lokal Pemalang</p>
+        </div>
+      </div>
+
+      <div class="header-search">
+        <select id="filter-kecamatan" aria-label="Filter Kecamatan"></select>
+        <select id="filter-desa" aria-label="Filter Desa" disabled></select>
+        <input id="search-input" type="search" placeholder="Cari produk, makanan, atau nama toko..." />
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-open-cart" class="btn-cart magnetic-btn">
+          <i data-lucide="shopping-cart" class="icon-sm"></i> Keranjang <span id="cart-count" class="badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <nav id="niche-pills" class="niche-pills"></nav>
+
+    <section class="hero-bento">
+      <div class="hero-main">
+        <div class="hero-content">
+          <span class="hero-pill">ETALASE PRODUK DAERAH</span>
+          <h2>Semua Kebutuhan Lokal<br />dalam Satu Tempat</h2>
+          <p>Dari kuliner khas, batik tulis, hingga jasa lokal terpercaya — langsung dari pengrajin dan UMKM daerah Anda.</p>
+          <a href="#catalog-grid" class="hero-cta magnetic-btn">
+            Belanja Sekarang <i data-lucide="arrow-right" class="icon-xs"></i>
+          </a>
+        </div>
+        <img class="hero-visual" src="./hero-products.png" alt="Produk Lokal" loading="lazy" />
+      </div>
+      <div class="hero-side">
+        <div class="hero-mini-card">
+          <div class="mini-head">
+            <span><i data-lucide="zap" class="icon-xs"></i> Promo UMKM Lokal</span>
+            <span class="mini-timer">Hari Ini</span>
+          </div>
+          <div class="flash-row">
+            <div class="flash-thumbs">
+              <img src="./flash-1.png" alt="Promo 1" />
+              <img src="./flash-2.png" alt="Promo 2" />
+              <img src="./flash-3.png" alt="Promo 3" />
+            </div>
+            <div class="mini-promo-val">Diskon s/d <strong>50%</strong></div>
+          </div>
+        </div>
+        <div class="hero-mini-card accent-card">
+          <div class="mini-flex">
+            <div>
+              <div class="mini-title">Belanja Harian &amp; Segar</div>
+              <p class="mini-sub">Dukung ekonomi daerah langsung via WhatsApp</p>
+            </div>
+            <img class="mini-basket-img" src="./hero-basket.png" alt="Belanja Harian" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase-section" class="showcase-section">
+      <div class="showcase-head">
+        <h2><i data-lucide="award" class="icon-md"></i> UMKM Unggulan &amp; Terlaris</h2>
+      </div>
+      <div id="showcase-rail" class="showcase-rail"></div>
+    </section>
+
+    <section id="catalog-grid" class="catalog-grid"></section>
+    <div id="scroll-sentinel" class="scroll-sentinel"></div>
+  </main>
+
+  <!-- Store Detail Modal -->
+  <div id="store-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-store-name">Nama Toko</h2>
+          <p id="modal-store-loc" class="store-loc"></p>
+        </div>
+        <button class="btn-close" data-close-modal="store-modal"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <div id="modal-store-products"></div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title-row"><i data-lucide="shopping-cart" class="icon-md"></i> Keranjang Belanja</h2>
+        <button class="btn-close" data-close-modal="cart-modal"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="cart-footer">
+        <div>Total Semua Toko: <strong id="cart-total">Rp 0</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <button id="btn-back-to-top" class="back-to-top magnetic-btn" aria-label="Kembali ke atas">
+    <svg class="progress-ring" width="54" height="54" viewBox="0 0 54 54">
+      <circle class="progress-ring-bg" cx="27" cy="27" r="23" />
+      <circle id="scroll-progress-circle" class="progress-ring-fill" cx="27" cy="27" r="23" />
+    </svg>
+    <i data-lucide="arrow-up" class="icon-md back-to-top-icon"></i>
+  </button>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
