@@ -4,7 +4,7 @@
  */
 import { loadAppData } from './storage.js';
 import { initParticles } from './particles.js';
-import { initCursorSpotlight, triggerSparkleBurst, initScrollVelocitySkew } from './animations.js';
+import { initCursorSpotlight, triggerSparkleBurst } from './animations.js';
 import { applyKabupatenTheme, updateDesaOptions } from './region.js';
 import { renderNichePills, renderCatalog } from './catalog.js';
 import { updateCartBadge, renderCartModal, checkoutWhatsApp } from './cart.js';
@@ -32,7 +32,6 @@ function handleNicheSelect(selectedNiche) {
 document.addEventListener('DOMContentLoaded', () => {
   initParticles('bg-canvas');
   initCursorSpotlight();
-  initScrollVelocitySkew('.catalog-grid');
   applyKabupatenTheme(filters.kabupaten);
   updateCartBadge(state.cart);
 
