@@ -9,6 +9,7 @@ import { applyKabupatenTheme, updateDesaOptions } from './region.js';
 import { renderNichePills, renderCatalog } from './catalog.js';
 import { updateCartBadge, renderCartModal, checkoutWhatsApp } from './cart.js';
 import { closeModal } from './ui.js';
+import { initPromoPopup } from './promo.js';
 
 const state = loadAppData();
 const filters = {
@@ -76,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   if (window.lucide) window.lucide.createIcons();
+  initPromoPopup();
 
   const backToTopBtn = document.getElementById('btn-back-to-top');
   const cartBtn = document.getElementById('btn-open-cart');

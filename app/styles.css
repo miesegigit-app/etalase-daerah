@@ -1305,3 +1305,87 @@ select option {
 .ui-ico-md { width: 22px; height: 22px; object-fit: contain; vertical-align: -5px; }
 .ui-ico-lg { width: 28px; height: 28px; object-fit: contain; filter: brightness(0) invert(1); }
 .ui-ico-white { filter: brightness(0) invert(1); }
+
+
+/* === Surprise Promo Pop-up === */
+.promo-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.promo-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.promo-stage {
+  position: relative;
+  max-width: 360px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  transform: scale(0.4) rotate(-8deg);
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.promo-backdrop.active .promo-stage {
+  transform: scale(1) rotate(0deg);
+}
+
+.promo-rays {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(251, 191, 36, 0.28) 0deg 15deg,
+    transparent 15deg 30deg
+  );
+  -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 25%, transparent 70%);
+  mask-image: radial-gradient(circle, rgba(0,0,0,1) 25%, transparent 70%);
+  animation: raysSpin 12s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes raysSpin {
+  to { transform: rotate(360deg); }
+}
+
+.promo-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.35));
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.promo-img:hover {
+  transform: scale(1.04);
+}
+
+.promo-close {
+  position: absolute;
+  top: -8px;
+  right: 4px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
