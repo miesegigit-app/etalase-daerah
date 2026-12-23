@@ -50,10 +50,10 @@ export const KABUPATEN_PRESETS = {
 };
 
 export const NICHES = [
-  { id: 'all', label: 'Semua', icon: 'sparkles', img: './hero-basket.png' },
-  { id: 'Kuliner', label: 'Kuliner', icon: 'utensils', img: './cat-kuliner.png' },
-  { id: 'Fashion', label: 'Fashion & Batik', icon: 'shirt', img: './cat-fashion.png' },
-  { id: 'Kriya', label: 'Kerajinan', icon: 'palette', img: './cat-kriya.png' },
-  { id: 'Jasa', label: 'Jasa Lokal', icon: 'wrench', img: './cat-jasa.png' },
-  { id: 'Agri', label: 'Hasil Bumi', icon: 'wheat', img: './cat-agri.png' }
+  { id: 'all', label: 'Semua', icon: 'sparkles', img: './assets/hero/hero-basket.png' },
+  { id: 'Kuliner', label: 'Kuliner', icon: 'utensils', img: './assets/categories/cat-kuliner.png' },
+  { id: 'Fashion', label: 'Fashion & Batik', icon: 'shirt', img: './assets/categories/cat-fashion.png' },
+  { id: 'Kriya', label: 'Kerajinan', icon: 'palette', img: './assets/categories/cat-kriya.png' },
+  { id: 'Jasa', label: 'Jasa Lokal', icon: 'wrench', img: './assets/categories/cat-jasa.png' },
+  { id: 'Agri', label: 'Hasil Bumi', icon: 'wheat', img: './assets/categories/cat-agri.png' }
 ];
