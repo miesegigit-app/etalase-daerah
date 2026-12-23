@@ -1095,6 +1095,8 @@ select option {
   }
   .topbar {
     position: static;
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.96);
     padding: 10px 12px;
     gap: 10px;
     border-radius: 14px;
