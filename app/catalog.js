@@ -92,10 +92,9 @@ function appendNextBatch(state) {
   const grid = document.getElementById('catalog-grid');
   if (!grid) return;
 
-  const nextItems = currentFiltered.slice(renderedCount, renderedCount + PAGE_SIZE);
-  if (nextItems.length === 0) {
-    updateSentinel(false);
-    return;
+  const nextItems = [];
+  for (let i = 0; i < PAGE_SIZE; i++) {
+    nextItems.push(currentFiltered[(renderedCount + i) % currentFiltered.length]);
   }
 
   const fragment = document.createDocumentFragment();
@@ -148,7 +147,7 @@ function appendNextBatch(state) {
   grid.querySelectorAll('.reveal-item').forEach((el) => (el.dataset.revealed = 'true'));
   if (window.lucide) window.lucide.createIcons();
 
-  updateSentinel(renderedCount < currentFiltered.length);
+  updateSentinel(true);
 }
 
 function setupInfiniteScroll(state) {
@@ -157,7 +156,7 @@ function setupInfiniteScroll(state) {
   if (scrollObserver) scrollObserver.disconnect();
 
   const tryLoadMore = () => {
-    if (renderedCount >= currentFiltered.length) return;
+    if (currentFiltered.length === 0) return;
     const rect = sentinel.getBoundingClientRect();
     if (rect.top <= window.innerHeight + 180) {
       appendNextBatch(state);
