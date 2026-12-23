@@ -1208,3 +1208,42 @@ select option {
   .skeleton-card { padding: 10px; border-radius: 14px; }
   .skeleton-img { height: 98px; margin: -10px -10px 8px -10px; }
 }
+
+
+/* === Floating Cart on Scroll === */
+.btn-cart {
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.35s ease,
+              bottom 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-cart.floating-bottom {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 95;
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--primary) 45%, rgba(15, 23, 42, 0.25));
+  animation: cartFloatIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cartFloatIn {
+  0% {
+    transform: translateY(-40px) scale(0.75) rotate(-6deg);
+    opacity: 0.5;
+  }
+  60% {
+    transform: translateY(4px) scale(1.08) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 680px) {
+  .btn-cart.floating-bottom {
+    bottom: 18px;
+    left: 18px;
+  }
+}

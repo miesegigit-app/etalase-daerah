@@ -78,6 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (window.lucide) window.lucide.createIcons();
 
   const backToTopBtn = document.getElementById('btn-back-to-top');
+  const cartBtn = document.getElementById('btn-open-cart');
   const progressCircle = document.getElementById('scroll-progress-circle');
   const circumference = 2 * Math.PI * 23;
 
@@ -90,6 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
       progressCircle.style.strokeDashoffset = circumference * (1 - progress);
     }
     backToTopBtn?.classList.toggle('visible', scrollTop > 260);
+    cartBtn?.classList.toggle('floating-bottom', scrollTop > 200);
   });
 
   backToTopBtn?.addEventListener('click', (e) => {
