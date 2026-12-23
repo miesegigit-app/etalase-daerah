@@ -1297,3 +1297,11 @@ select option {
     width: 100%;
   }
 }
+
+
+/* === Custom PNG UI Icons === */
+.ui-ico-xs { width: 15px; height: 15px; object-fit: contain; vertical-align: -3px; }
+.ui-ico-sm { width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; }
+.ui-ico-md { width: 22px; height: 22px; object-fit: contain; vertical-align: -5px; }
+.ui-ico-lg { width: 28px; height: 28px; object-fit: contain; filter: brightness(0) invert(1); }
+.ui-ico-white { filter: brightness(0) invert(1); }
