@@ -122,12 +122,12 @@ function appendNextBatch(state) {
           <div>
             <span class="store-niche">${store.niche}</span>
             <h3 class="store-name">${store.name}</h3>
-            <p class="store-loc"><img src="./assets/icons/ico-pin.svg" alt="Lokasi" class="ui-ico-xs" /> ${store.desa}, Kec. ${store.kecamatan}</p>
+            <p class="store-loc"><i data-lucide="map-pin" class="icon-xs"></i> ${store.desa}, Kec. ${store.kecamatan}</p>
           </div>
         </div>
         <p class="store-desc">${store.description}</p>
         <div class="store-footer">
-          <span class="store-rating"><img src="./assets/icons/ico-star.svg" alt="Rating" class="ui-ico-xs" /> ${store.rating}</span>
+          <span class="store-rating"><i data-lucide="star" class="icon-xs star-fill"></i> ${store.rating}</span>
           <button class="btn-detail magnetic-btn" data-store-id="${store.id}">Lihat Produk <i data-lucide="arrow-right" class="icon-xs"></i></button>
         </div>
       </article>
