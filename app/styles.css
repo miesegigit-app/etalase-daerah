@@ -1391,3 +1391,11 @@ select option {
   font-weight: 700;
   cursor: pointer;
 }
+
+
+/* === 1:1 Square Catalog Images === */
+.store-cover-wrap,
+.skeleton-img {
+  aspect-ratio: 1 / 1;
+  height: auto !important;
+}
