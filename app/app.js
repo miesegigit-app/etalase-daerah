@@ -10,6 +10,7 @@ import { renderNichePills, renderCatalog } from './catalog.js';
 import { updateCartBadge, renderCartModal, checkoutWhatsApp } from './cart.js';
 import { closeModal } from './ui.js';
 import { initPromoPopup } from './promo.js';
+import { playBrandJingle } from './audio.js';
 
 const state = loadAppData();
 const filters = {
@@ -78,6 +79,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (window.lucide) window.lucide.createIcons();
   initPromoPopup();
+
+  document.getElementById('btn-play-jingle')?.addEventListener('click', () => {
+    playBrandJingle();
+  });
+
+  // Putar jingle otomatis saat interaksi pertama pengguna (aturan autoplay browser)
+  const playOnce = () => {
+    playBrandJingle();
+    window.removeEventListener('pointerdown', playOnce);
+  };
+  window.addEventListener('pointerdown', playOnce, { once: true });
 
   const backToTopBtn = document.getElementById('btn-back-to-top');
   const cartBtn = document.getElementById('btn-open-cart');

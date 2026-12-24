@@ -4,6 +4,7 @@
 import { NICHES } from './config.js';
 import { attach3DTilt, attachMagneticButtons, staggerReveal, triggerSparkleBurst, flyToCart, flipOpenModal } from './animations.js';
 import { makeArtwork } from './media.js';
+import { playCartChime } from './audio.js';
 import { addToCart } from './cart.js';
 import { openModal } from './ui.js';
 
@@ -229,6 +230,7 @@ function openStoreModal(state, store, sourceEl = null) {
     btn.addEventListener('click', (e) => {
       const prod = store.products.find((p) => p.id === btn.dataset.pid);
       if (prod) {
+        playCartChime();
         triggerSparkleBurst(e.clientX, e.clientY);
         flyToCart(btn, prod.image, document.getElementById('btn-open-cart'));
         addToCart(state, store, prod);
