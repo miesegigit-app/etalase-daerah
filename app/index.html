@@ -23,16 +23,39 @@
   <div class="aurora-bg"></div>
   <canvas id="bg-canvas"></canvas>
 
-  <main class="app-shell">
+  <!-- Dedicated Region Selection Gate -->
+  <section id="region-gate" class="region-gate" style="display:none;">
+    <div class="gate-card">
+      <div class="gate-emblem">
+        <img src="./assets/icons/ico-store.svg" alt="Etalase" class="ui-ico-lg" />
+      </div>
+      <h1>Selamat Datang di Etalase Daerah</h1>
+      <p>Pilih Kabupaten/Kota Anda untuk menampilkan produk &amp; UMKM lokal di sekitar Anda.</p>
+      <div class="gate-options">
+        <button class="gate-btn" data-kab="pemalang">
+          <strong>Kabupaten Pemalang</strong>
+          <span>Bangga Produk &amp; UMKM Lokal Pemalang</span>
+        </button>
+        <button class="gate-btn" data-kab="pekalongan">
+          <strong>Kabupaten Pekalongan</strong>
+          <span>Karya Batik &amp; UMKM Kota Santri</span>
+        </button>
+        <button class="gate-btn" data-kab="tegal">
+          <strong>Kabupaten Tegal</strong>
+          <span>Pesona Kuliner &amp; Industri Kreatif Slawi</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-app" class="app-shell">
     <div class="utility-bar">
       <div class="utility-left">
         <i data-lucide="map-pin" class="icon-xs"></i>
-        <span>Wilayah:</span>
-        <select id="kabupaten-switcher" class="utility-select" aria-label="Pilih Kabupaten">
-          <option value="pemalang">Kab. Pemalang</option>
-          <option value="pekalongan">Kab. Pekalongan</option>
-          <option value="tegal">Kab. Tegal</option>
-        </select>
+        <span id="active-region-label">Kab. Pemalang</span>
+        <button id="btn-exit-region" class="exit-region-btn" title="Keluar &amp; Ganti Daerah">
+          <i data-lucide="log-out" class="icon-xs"></i> Ganti Daerah
+        </button>
       </div>
       <div class="utility-right">
         <button id="btn-play-jingle" class="jingle-btn" title="Putar Nada Jingle">

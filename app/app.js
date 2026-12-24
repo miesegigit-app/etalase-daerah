@@ -12,9 +12,11 @@ import { closeModal } from './ui.js';
 import { initPromoPopup } from './promo.js';
 import { playBrandJingle } from './audio.js';
 
+const REGION_KEY = 'etalase_selected_kabupaten';
 const state = loadAppData();
+const savedKab = localStorage.getItem(REGION_KEY);
 const filters = {
-  kabupaten: 'pemalang',
+  kabupaten: savedKab || 'pemalang',
   niche: 'all',
   kecamatan: 'all',
   desa: 'all',
@@ -23,6 +25,24 @@ const filters = {
 
 function refreshCatalog() {
   renderCatalog(state, filters);
+}
+
+function enterAppWithRegion(kabId, isUserSwitch = false) {
+  filters.kabupaten = kabId;
+  filters.kecamatan = 'all';
+  filters.desa = 'all';
+  localStorage.setItem(REGION_KEY, kabId);
+
+  const gate = document.getElementById('region-gate');
+  const mainApp = document.getElementById('main-app');
+  if (gate) gate.style.display = 'none';
+  if (mainApp) mainApp.style.display = '';
+
+  const preset = applyKabupatenTheme(kabId, isUserSwitch);
+  const labelEl = document.getElementById('active-region-label');
+  if (labelEl && preset) labelEl.textContent = preset.name;
+
+  refreshCatalog();
 }
 
 function handleNicheSelect(selectedNiche) {
@@ -34,20 +54,29 @@ function handleNicheSelect(selectedNiche) {
 document.addEventListener('DOMContentLoaded', () => {
   initParticles('bg-canvas');
   initCursorSpotlight();
-  applyKabupatenTheme(filters.kabupaten);
   updateCartBadge(state.cart);
-
   renderNichePills(filters.niche, handleNicheSelect);
 
-  refreshCatalog();
+  const gate = document.getElementById('region-gate');
+  const mainApp = document.getElementById('main-app');
 
-  const kabSelect = document.getElementById('kabupaten-switcher');
-  kabSelect?.addEventListener('change', (e) => {
-    filters.kabupaten = e.target.value;
-    filters.kecamatan = 'all';
-    filters.desa = 'all';
-    applyKabupatenTheme(filters.kabupaten, true);
-    refreshCatalog();
+  if (!savedKab) {
+    if (gate) gate.style.display = 'grid';
+    if (mainApp) mainApp.style.display = 'none';
+  } else {
+    enterAppWithRegion(savedKab, false);
+  }
+
+  document.querySelectorAll('.gate-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      enterAppWithRegion(btn.dataset.kab, true);
+    });
+  });
+
+  document.getElementById('btn-exit-region')?.addEventListener('click', () => {
+    localStorage.removeItem(REGION_KEY);
+    if (mainApp) mainApp.style.display = 'none';
+    if (gate) gate.style.display = 'grid';
   });
 
   const kecSelect = document.getElementById('filter-kecamatan');
