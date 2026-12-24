@@ -52,8 +52,9 @@ export function renderCatalog(state, filters) {
   const grid = document.getElementById('catalog-grid');
   if (!grid) return;
 
+  const hasRegionStores = state.stores.some((s) => s.kabupaten === filters.kabupaten);
   currentFiltered = state.stores.filter((s) => {
-    if (s.kabupaten !== filters.kabupaten) return false;
+    if (hasRegionStores && s.kabupaten !== filters.kabupaten) return false;
     if (filters.niche !== 'all' && s.niche !== filters.niche) return false;
     if (filters.kecamatan !== 'all' && s.kecamatan !== filters.kecamatan) return false;
     if (filters.desa !== 'all' && s.desa !== filters.desa) return false;

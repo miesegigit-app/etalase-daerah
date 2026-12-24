@@ -30,21 +30,14 @@
         <img src="./assets/icons/ico-store.svg" alt="Etalase" class="ui-ico-lg" />
       </div>
       <h1>Selamat Datang di Etalase Daerah</h1>
-      <p>Pilih Kabupaten/Kota Anda untuk menampilkan produk &amp; UMKM lokal di sekitar Anda.</p>
-      <div class="gate-options">
-        <button class="gate-btn" data-kab="pemalang">
-          <strong>Kabupaten Pemalang</strong>
-          <span>Bangga Produk &amp; UMKM Lokal Pemalang</span>
-        </button>
-        <button class="gate-btn" data-kab="pekalongan">
-          <strong>Kabupaten Pekalongan</strong>
-          <span>Karya Batik &amp; UMKM Kota Santri</span>
-        </button>
-        <button class="gate-btn" data-kab="tegal">
-          <strong>Kabupaten Tegal</strong>
-          <span>Pesona Kuliner &amp; Industri Kreatif Slawi</span>
-        </button>
+      <p>Pilih Provinsi &amp; Kabupaten/Kota Anda untuk menampilkan etalase UMKM lokal.</p>
+      <div class="gate-filters">
+        <select id="gate-province" aria-label="Filter Provinsi">
+          <option value="all">Semua Provinsi (38 Provinsi)</option>
+        </select>
+        <input id="gate-search" type="search" placeholder="Cari nama Kabupaten / Kota..." />
       </div>
+      <div id="gate-options" class="gate-options"></div>
     </div>
   </section>
 

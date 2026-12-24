@@ -1538,3 +1538,23 @@ select option {
   background: rgba(239, 68, 68, 0.12);
   color: #dc2626;
 }
+
+
+.gate-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.gate-options {
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.gate-loading {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 20px 0;
+}
