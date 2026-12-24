@@ -120,8 +120,8 @@ function appendNextBatch(state) {
         </div>
         <div class="store-header">
           <div>
-            <span class="store-niche">${store.niche}</span>
-            <h3 class="store-name">${store.name}</h3>
+            <span class="store-niche">${store.name}</span>
+            <h3 class="store-name">${store.products[0]?.name || store.name}</h3>
             <p class="store-loc"><i data-lucide="map-pin" class="icon-xs"></i> ${store.desa}, Kec. ${store.kecamatan}</p>
           </div>
         </div>
