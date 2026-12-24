@@ -50,6 +50,9 @@ export function playBrandJingle() {
 }
 
 export function playCartChime() {
-  playTone(783.99, 0.0, 0.14, 'sine', 0.1);
-  playTone(1046.5, 0.09, 0.22, 'triangle', 0.12);
+  // Nada Cash Drawer / Cha-Ching! (B5 -> E6 metallic bell)
+  playTone(987.77, 0.0, 0.16, 'sine', 0.12);
+  playTone(1975.53, 0.0, 0.14, 'triangle', 0.05);
+  playTone(1318.51, 0.11, 0.45, 'sine', 0.15);
+  playTone(2637.02, 0.11, 0.35, 'triangle', 0.06);
 }
