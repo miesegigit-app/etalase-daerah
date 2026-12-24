@@ -49,10 +49,9 @@ export function playBrandJingle() {
   playTone(523.25, 0.44, 0.55, 'sine', 0.08);
 }
 
+const cashDrawerAudio = new Audio('./assets/audio/cash-drawer.mp3');
+
 export function playCartChime() {
-  // Nada Cash Drawer / Cha-Ching! (B5 -> E6 metallic bell)
-  playTone(987.77, 0.0, 0.16, 'sine', 0.12);
-  playTone(1975.53, 0.0, 0.14, 'triangle', 0.05);
-  playTone(1318.51, 0.11, 0.45, 'sine', 0.15);
-  playTone(2637.02, 0.11, 0.35, 'triangle', 0.06);
+  cashDrawerAudio.currentTime = 0;
+  cashDrawerAudio.play().catch(() => {});
 }
