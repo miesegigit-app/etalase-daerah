@@ -1399,3 +1399,31 @@ select option {
   aspect-ratio: 1 / 1;
   height: auto !important;
 }
+
+
+.modal-store-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.btn-visit-store {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(14, 165, 233, 0.1);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.btn-visit-store:hover {
+  background: var(--primary);
+  color: #fff;
+}

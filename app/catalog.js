@@ -236,7 +236,16 @@ function openStoreModal(state, store, sourceEl = null) {
     });
   });
 
+  const visitBtn = document.getElementById('btn-visit-store');
+  if (visitBtn) {
+    visitBtn.onclick = () => {
+      const msg = encodeURIComponent(`Halo ${store.name}, saya melihat etalase toko Anda di Etalase Daerah.`);
+      window.open(`https://wa.me/${store.wa}?text=${msg}`, '_blank');
+    };
+  }
+
   attachMagneticButtons('.btn-add-cart');
+  if (window.lucide) window.lucide.createIcons();
   flipOpenModal(sourceEl, 'store-modal');
 }
 
