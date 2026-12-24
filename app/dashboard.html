@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahabat Tani — Smart Soil Tester</title>
+  <link rel="stylesheet" href="./dashboard.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="dash-wrap">
+    <!-- Top Header -->
+    <header class="dash-header">
+      <div class="brand-group">
+        <div class="brand-logo"><i data-lucide="sprout"></i></div>
+        <div>
+          <h1>Sahabat Tani</h1>
+          <p>Asisten Cerdas Analisis Tanah</p>
+        </div>
+        <div class="esp-pill">
+          <span class="dot"></span>
+          <div>
+            <strong>ESP32 Terhubung</strong>
+            <small>via Bluetooth</small>
+          </div>
+          <i data-lucide="wifi" class="esp-wifi"></i>
+        </div>
+      </div>
+
+      <div class="petak-group">
+        <span class="petak-label">Petak Sawah</span>
+        <div class="petak-select-wrap">
+          <i data-lucide="map-pin" class="ico-sm"></i>
+          <select aria-label="Pilih Petak Sawah">
+            <option>Petak 03 - Sawah Barat (Padi)</option>
+            <option>Petak 01 - Sawah Timur (Jagung)</option>
+            <option>Petak 02 - Kebun Selatan (Cabai)</option>
+          </select>
+        </div>
+        <small class="update-time"><i data-lucide="calendar" class="ico-xs"></i> Terakhir Update: Hari Ini, 13:40</small>
+      </div>
+
+      <div class="header-actions">
+        <button class="act-btn"><i data-lucide="crosshair" class="ico-sm"></i> Kalibrasi Alat</button>
+        <button class="act-btn"><i data-lucide="download" class="ico-sm"></i> Unduh Laporan</button>
+        <button class="icon-btn" aria-label="Notifikasi"><i data-lucide="bell" class="ico-sm"></i></button>
+        <div class="user-chip">
+          <div class="user-avatar">PT</div>
+          <span>Pak Tani Harjo</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Bento Grid -->
+    <section class="bento-top">
+      <!-- Col 1: pH Gauge -->
+      <div class="card ph-card">
+        <h2>Kondisi pH Tanah (Real-Time)</h2>
+        <div class="ph-gauge-wrap">
+          <svg viewBox="0 0 220 220" class="ph-svg">
+            <defs>
+              <linearGradient id="phGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4d8b55" />
+                <stop offset="65%" stop-color="#65a358" />
+                <stop offset="100%" stop-color="#c99c33" />
+              </linearGradient>
+            </defs>
+            <circle cx="110" cy="110" r="84" fill="none" stroke="#e5e8e1" stroke-width="14" stroke-dasharray="395 528" stroke-dashoffset="-66" stroke-linecap="round" transform="rotate(135 110 110)" />
+            <circle cx="110" cy="110" r="84" fill="none" stroke="url(#phGrad)" stroke-width="14" stroke-dasharray="285 528" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(135 110 110)" />
+            <circle cx="168" cy="52" r="8" fill="#c99c33" stroke="#fff" stroke-width="3" />
+          </svg>
+          <div class="ph-center">
+            <span class="ph-val">6.5</span>
+            <span class="ph-status">IDEAL</span>
+          </div>
+        </div>
+        <div class="ph-legend">Asam (4-5) • <strong>Ideal (6-7)</strong> • Basa (8-9)</div>
+        <p class="ph-note">pH optimal untuk tanaman padi dan hortikultura</p>
+      </div>
+
+      <!-- Col 2: Suhu, Kelembapan, NPK -->
+      <div class="col-mid">
+        <div class="mid-top-row">
+          <div class="card mini-metric">
+            <div class="metric-head">
+              <h3>Suhu Tanah</h3>
+              <i data-lucide="thermometer" class="metric-ico"></i>
+            </div>
+            <div class="metric-body">
+              <span class="metric-val">26.8°C</span>
+              <div class="spark-wrap">
+                <svg viewBox="0 0 80 34" class="spark-svg">
+                  <path d="M4 28 Q 22 24, 38 14 T 76 10" fill="none" stroke="#5b935d" stroke-width="3" stroke-linecap="round" />
+                </svg>
+                <small>+0.2°C</small>
+              </div>
+            </div>
+            <p class="metric-sub">Normal (Ideal untuk pertumbuhan akar)</p>
+          </div>
+
+          <div class="card mini-metric">
+            <div class="metric-head">
+              <h3>Kelembapan Tanah</h3>
+              <i data-lucide="droplet" class="metric-ico"></i>
+            </div>
+            <div class="metric-body">
+              <span class="metric-val">65%</span>
+              <svg viewBox="0 0 54 54" class="mini-ring">
+                <circle cx="27" cy="27" r="20" fill="none" stroke="#e5e8e1" stroke-width="7" />
+                <circle cx="27" cy="27" r="20" fill="none" stroke="#5b935d" stroke-width="7" stroke-dasharray="82 126" stroke-linecap="round" transform="rotate(-90 27 27)" />
+              </svg>
+            </div>
+            <p class="metric-sub">Kelembapan Optimal (Cukup Air)</p>
+          </div>
+        </div>
+
+        <div class="card npk-card">
+          <div class="metric-head">
+            <h3>Nutrisi NPK (Makro)</h3>
+            <i data-lucide="sprout" class="metric-ico"></i>
+          </div>
+          <div class="npk-rows">
+            <div class="npk-row">
+              <span class="npk-lbl">N: Cukup</span>
+              <div class="npk-bar"><div style="width:68%"></div></div>
+              <span class="npk-pct">68%</span>
+            </div>
+            <div class="npk-row">
+              <span class="npk-lbl">P: Tinggi</span>
+              <div class="npk-bar"><div style="width:85%"></div></div>
+              <span class="npk-pct">85%</span>
+            </div>
+            <div class="npk-row">
+              <span class="npk-lbl">K: Cukup</span>
+              <div class="npk-bar"><div style="width:62%"></div></div>
+              <span class="npk-pct">62%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 3: Rekomendasi + Hardware Status -->
+      <div class="col-right">
+        <div class="card rec-card">
+          <div class="metric-head">
+            <h3>Rekomendasi Pupuk &amp; Perawatan</h3>
+            <i data-lucide="wheat" class="rec-ico"></i>
+          </div>
+          <div class="rec-label">Recommendation:</div>
+          <p class="rec-text">
+            Lanjutkan pengairan berkala, kurangi pupuk fosfat sementara, tambahkan pupuk organik ringan untuk menjaga aktivitas mikroba tanah.
+          </p>
+          <div class="rec-actions">
+            <button class="rec-btn"><i data-lucide="file-text" class="ico-xs"></i> Panduan Pemupukan</button>
+            <button class="rec-btn"><i data-lucide="message-circle" class="ico-xs"></i> Kirim via WA</button>
+          </div>
+        </div>
+
+        <div class="card hw-card">
+          <div class="hw-item">
+            <i data-lucide="battery-charging" class="hw-ico"></i>
+            <div>
+              <strong>Baterai Alat:</strong>
+              <span>88% (12 Jam Sisa)</span>
+            </div>
+          </div>
+          <div class="hw-divider"></div>
+          <div class="hw-item">
+            <i data-lucide="plug" class="hw-ico"></i>
+            <div>
+              <strong>Kabel Gland PG7</strong>
+              <span>Status: Stabil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Row -->
+    <section class="bento-bottom">
+      <div class="card chart-card">
+        <div class="metric-head">
+          <h3>Tren Pengukuran Terakhir</h3>
+          <div class="chart-legend">
+            <span><i class="dot-gold"></i> pH</span>
+            <span><i class="dot-green"></i> Moisture</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 680 150" class="trend-svg">
+          <defs>
+            <linearGradient id="areaGreen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(77,139,85,0.22)" />
+              <stop offset="100%" stop-color="rgba(77,139,85,0)" />
+            </linearGradient>
+            <linearGradient id="areaGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(201,156,51,0.22)" />
+              <stop offset="100%" stop-color="rgba(201,156,51,0)" />
+            </linearGradient>
+          </defs>
+          <path d="M30 110 C 90 110, 120 75, 180 75 C 240 75, 270 110, 330 110 C 390 110, 420 50, 480 50 C 540 50, 570 85, 650 35 L 650 130 L 30 130 Z" fill="url(#areaGreen)" />
+          <path d="M30 110 C 90 110, 120 75, 180 75 C 240 75, 270 110, 330 110 C 390 110, 420 50, 480 50 C 540 50, 570 85, 650 35" fill="none" stroke="#4d8b55" stroke-width="2.5" />
+          <path d="M30 75 C 90 75, 120 110, 180 110 C 240 110, 270 45, 330 45 C 390 45, 420 95, 480 95 C 540 95, 570 65, 650 85" fill="none" stroke="#c99c33" stroke-width="2.5" />
+          <circle cx="330" cy="45" r="5" fill="#c99c33" stroke="#fff" stroke-width="2" />
+          <circle cx="650" cy="35" r="5" fill="#4d8b55" stroke="#fff" stroke-width="2" />
+          <text x="24" y="145" font-size="11" fill="#6b7280">Sen</text>
+          <text x="130" y="145" font-size="11" fill="#6b7280">Sel</text>
+          <text x="235" y="145" font-size="11" fill="#6b7280">Rab</text>
+          <text x="325" y="145" font-size="11" fill="#6b7280">Kam</text>
+          <text x="430" y="145" font-size="11" fill="#6b7280">Jum</text>
+          <text x="535" y="145" font-size="11" fill="#6b7280">Sab</text>
+          <text x="640" y="145" font-size="11" fill="#6b7280">Min</text>
+        </svg>
+      </div>
+
+      <div class="card hist-card">
+        <h3>Histori Petak Sawah</h3>
+        <div class="hist-head"><span>Data Hingga</span><span>Action</span></div>
+        <div class="hist-row"><span>24 Des - 6.5 pH (Ideal)</span><a href="#">Detail</a></div>
+        <div class="hist-row"><span>22 Des - 6.4 pH (Ideal)</span><a href="#">Detail</a></div>
+        <div class="hist-row"><span>19 Des - 6.3 pH (Normal)</span><a href="#">Detail</a></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>
